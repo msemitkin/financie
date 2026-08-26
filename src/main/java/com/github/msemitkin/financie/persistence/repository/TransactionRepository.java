@@ -34,4 +34,6 @@ public interface TransactionRepository extends JpaRepository<TransactionEntity, 
     );
 
     List<TransactionEntity> findAllByUserIdOrderByDateTimeDesc(long userId);
+
+    void deleteAllByUserId(long userId);
 }

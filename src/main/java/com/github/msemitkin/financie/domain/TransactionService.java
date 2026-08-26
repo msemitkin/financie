@@ -91,6 +91,11 @@ public class TransactionService {
         transactionRepository.deleteById(transactionId);
     }
 
+    @Transactional
+    public void deleteAllTransactions(long userId) {
+        transactionRepository.deleteAllByUserId(userId);
+    }
+
     private long getOrCreateCategoryId(String name) {
         Long categoryId = categoryRepository.getCategoryEntityByName(name);
         return Optional.ofNullable(categoryId)

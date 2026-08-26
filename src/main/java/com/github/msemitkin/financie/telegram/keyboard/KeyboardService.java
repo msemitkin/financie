@@ -32,9 +32,14 @@ public class KeyboardService {
             );
             case SETTINGS -> keyboard(
                 row(requestLocationButton(ResourceService.getValue("button.change-timezone", locale))),
+                row(textButton(ResourceService.getValue("button.delete-all-data", locale))),
                 row(textButton(ResourceService.getValue("button.back", locale)))
             );
             case IMPORT, ADD_TRANSACTION -> keyboard(
+                row(textButton(ResourceService.getValue("button.cancel", locale)))
+            );
+            case CONFIRM_DELETE_ALL_DATA -> keyboard(
+                row(textButton(ResourceService.getValue("button.confirm-delete-all-data", locale))),
                 row(textButton(ResourceService.getValue("button.cancel", locale)))
             );
         };

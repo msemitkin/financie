@@ -1,6 +1,7 @@
 package com.github.msemitkin.financie.telegram.updatehandler.chain;
 
 import com.github.msemitkin.financie.telegram.updatehandler.AddTransactionStateHandler;
+import com.github.msemitkin.financie.telegram.updatehandler.ConfirmDeleteAllDataStateHandler;
 import com.github.msemitkin.financie.telegram.updatehandler.DefaultUpdateHandler;
 import com.github.msemitkin.financie.telegram.updatehandler.ImportStateHandler;
 import com.github.msemitkin.financie.telegram.updatehandler.MenuStateHandler;
@@ -45,6 +46,7 @@ public class UpdateHandlerChainConfig {
         ImportStateHandler importStateHandler,
         SaveTransactionHandler saveTransactionHandler,
         SettingsStateHandler settingsStateHandler,
+        ConfirmDeleteAllDataStateHandler confirmDeleteAllDataStateHandler,
         AddTransactionStateHandler addTransactionStateHandler,
         DefaultUpdateHandler defaultUpdateHandler,
         MonthlyReportUpdateHandler monthlyReportUpdateHandler
@@ -66,6 +68,7 @@ public class UpdateHandlerChainConfig {
             .addHandler(menuStateHandler)
             .addHandler(importStateHandler)
             .addHandler(settingsStateHandler)
+            .addHandler(confirmDeleteAllDataStateHandler)
             .addHandler(addTransactionStateHandler)
             .addHandler(monthlyReportUpdateHandler)
 

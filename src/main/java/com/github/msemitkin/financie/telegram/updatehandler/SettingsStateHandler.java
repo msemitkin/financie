@@ -36,6 +36,7 @@ public class SettingsStateHandler extends BaseUpdateHandler {
     private final GetTimezoneByLocationPort getTimezoneByLocationPort;
     private final KeyboardService keyboardService;
     private final Set<String> backCommands = ResourceService.getValues("button.back");
+    private final Set<String> deleteAllDataCommands = ResourceService.getValues("button.delete-all-data");
 
     public SettingsStateHandler(
         UserService userService,
@@ -90,6 +91,15 @@ public class SettingsStateHandler extends BaseUpdateHandler {
                     .text(ResourceService.getValue("timezone-not-changed-message", locale))
                     .build());
             }
+        } else if (incomingMessage != null && deleteAllDataCommands.contains(incomingMessage)) {
+            StateType nextState = StateType.CONFIRM_DELETE_ALL_DATA;
+            var keyboard = keyboardService.getKeyboardForState(nextState, locale);
+            telegramApi.execute(SendMessage.builder()
+                .chatId(chatId)
+                .text(ResourceService.getValue("delete-all-data.confirm-message", locale))
+                .replyMarkup(keyboard)
+                .build());
+            stateService.setStateType(user.id(), nextState);
         } else {
             telegramApi.execute(SendMessage.builder()
                 .chatId(chatId)
