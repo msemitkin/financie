@@ -23,6 +23,9 @@ public class StreamLambdaHandler implements RequestStreamHandler {
             e.printStackTrace();
             throw new RuntimeException("Could not initialize Spring Boot application", e);
         }
+        if (SnapStart.isSnapshotInit()) {
+            HttpLayerPrimer.prime(handler);
+        }
     }
 
     @Override

@@ -18,6 +18,10 @@ public class LocalDatabaseInitializer implements ApplicationContextInitializer<C
         postgresContainer.start();
     }
 
+    public static PostgreSQLContainer<?> postgres() {
+        return postgresContainer;
+    }
+
     @Override
     public void initialize(@NonNull ConfigurableApplicationContext applicationContext) {
         TestPropertyValues.of(
